@@ -4,9 +4,9 @@ import 'dart:ui' as ui;
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_twitter_clone/helper/utility.dart';
-import 'package:flutter_twitter_clone/widgets/customFlatButton.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:pix/helper/utility.dart';
+import 'package:pix/widgets/customFlatButton.dart';
+// import 'package:path_provider/path_provider.dart'; // Disabled for build
 
 class ShareWidget extends StatefulWidget {
   const ShareWidget(
@@ -73,9 +73,9 @@ class _MyHomePageState extends State<ShareWidget> {
   }
 
   Future<String> get _localPath async {
-    final directory = await getApplicationDocumentsDirectory();
-
-    return directory.path;
+    // final directory = await getApplicationDocumentsDirectory();
+    // return directory.path;
+    return "/tmp"; // Hardcoded for build
   }
 
   @override

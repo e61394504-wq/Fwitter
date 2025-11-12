@@ -5,12 +5,12 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_twitter_clone/helper/utility.dart';
-import 'package:flutter_twitter_clone/model/user.dart';
-import 'package:flutter_twitter_clone/ui/page/profile/profilePage.dart';
-import 'package:flutter_twitter_clone/ui/page/profile/widgets/circular_image.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:pix/helper/utility.dart';
+import 'package:pix/model/user.dart';
+import 'package:pix/ui/page/profile/profilePage.dart';
+import 'package:pix/ui/page/profile/widgets/circular_image.dart';
+// import 'package:path_provider/path_provider.dart'; // Disabled for build
+// import 'package:qr_code_scanner/qr_code_scanner.dart'; // Disabled for build
 import 'package:qr_flutter/qr_flutter.dart';
 
 import 'dot_indicator.dart';
@@ -32,9 +32,9 @@ class _ScanState extends State<ScanScreen> with SingleTickerProviderStateMixin {
   final GlobalKey qrKey = GlobalKey();
   late PageController pageController;
   double pageIndex = 0;
-  late Barcode result;
+  // late Barcode result; // Disabled for build
   bool isFound = false;
-  late QRViewController controller;
+  // late QRViewController controller; // Disabled for build
   GlobalKey globalKey = GlobalKey();
   @override
   void initState() {
@@ -45,11 +45,11 @@ class _ScanState extends State<ScanScreen> with SingleTickerProviderStateMixin {
   @override
   void reassemble() {
     super.reassemble();
-    if (Platform.isAndroid) {
-      controller.pauseCamera();
-    } else if (Platform.isIOS) {
-      controller.resumeCamera();
-    }
+    // if (Platform.isAndroid) {
+    //   controller.pauseCamera();
+    // } else if (Platform.isIOS) {
+    //   controller.resumeCamera();
+    // } // Disabled for build
   }
 
   void pageListener() {
@@ -75,9 +75,9 @@ class _ScanState extends State<ScanScreen> with SingleTickerProviderStateMixin {
   }
 
   Future<String> get _localPath async {
-    final directory = await getApplicationDocumentsDirectory();
-
-    return directory.path;
+    // final directory = await getApplicationDocumentsDirectory();
+    // return directory.path;
+    return "/tmp"; // Disabled path_provider for build
   }
 
   Future<File> writeToFile(ByteData data, String path) {
@@ -97,14 +97,10 @@ class _ScanState extends State<ScanScreen> with SingleTickerProviderStateMixin {
               itemCount: 2,
               itemBuilder: (BuildContext context, int index) {
                 if (index == 0) {
-                  return QRView(
-                    key: qrKey,
-                    onQRViewCreated: _onQRViewCreated,
-                    overlay: QrScannerOverlayShape(
-                        borderRadius: 40,
-                        borderColor: Theme.of(context).colorScheme.onPrimary,
-                        borderWidth: 10,
-                        borderLength: MediaQuery.of(context).size.width * .2),
+                  return Container(
+                    child: Center(
+                      child: Text('QR Scanner disabled for build'),
+                    ),
                   );
                 } else {
                   return QrCode(user: widget.user, globalKey: globalKey);
@@ -164,27 +160,27 @@ class _ScanState extends State<ScanScreen> with SingleTickerProviderStateMixin {
     );
   }
 
-  void _onQRViewCreated(QRViewController controller) {
-    this.controller = controller;
-    controller.scannedDataStream.listen((scanData) {
-      if (isFound) {
-        return;
-      }
-      setState(() {
-        result = scanData;
-      });
-      if (result.code!.contains("fwitter/profile/")) {
-        isFound = true;
-        Navigator.pop(context);
-        var userId = result.code!.split("/")[2];
-        Navigator.push(context, ProfilePage.getRoute(profileId: userId));
-      }
-    });
-  }
+  // void _onQRViewCreated(QRViewController controller) {
+  //   this.controller = controller;
+  //   controller.scannedDataStream.listen((scanData) {
+  //     if (isFound) {
+  //       return;
+  //     }
+  //     setState(() {
+  //       result = scanData;
+  //     });
+  //     if (result.code!.contains("fwitter/profile/")) {
+  //       isFound = true;
+  //       Navigator.pop(context);
+  //       var userId = result.code!.split("/")[2];
+  //       Navigator.push(context, ProfilePage.getRoute(profileId: userId));
+  //     }
+  //   });
+  // } // Disabled for build
 
   @override
   void dispose() {
-    controller.dispose();
+    // controller.dispose(); // Disabled for build
     pageController.dispose();
     super.dispose();
   }

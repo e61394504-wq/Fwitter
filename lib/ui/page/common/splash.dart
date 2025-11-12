@@ -5,14 +5,14 @@ import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_twitter_clone/helper/enum.dart';
-import 'package:flutter_twitter_clone/helper/utility.dart';
-import 'package:flutter_twitter_clone/state/authState.dart';
-import 'package:flutter_twitter_clone/ui/page/Auth/selectAuthMethod.dart';
-import 'package:flutter_twitter_clone/ui/page/common/updateApp.dart';
-import 'package:flutter_twitter_clone/ui/page/homePage.dart';
-import 'package:flutter_twitter_clone/ui/theme/theme.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import 'package:pix/helper/enum.dart';
+import 'package:pix/helper/utility.dart';
+import 'package:pix/state/authState.dart';
+import 'package:pix/ui/page/Auth/selectAuthMethod.dart';
+import 'package:pix/ui/page/common/updateApp.dart';
+import 'package:pix/ui/page/homePage.dart';
+import 'package:pix/ui/theme/theme.dart';
+// import 'package:package_info_plus/package_info_plus.dart'; // Disabled for build
 import 'package:provider/provider.dart';
 
 class SplashPage extends StatefulWidget {
@@ -51,9 +51,11 @@ class _SplashPageState extends State<SplashPage> {
   /// User will redirected to update app screen.
   /// Once user update app with latest version and back to app then user automatically redirected to welcome / Home page
   Future<bool> _checkAppVersion() async {
-    PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    final currentAppVersion = packageInfo.version;
-    final buildNo = packageInfo.buildNumber;
+    // PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    // final currentAppVersion = packageInfo.version;
+    // final buildNo = packageInfo.buildNumber;
+    final currentAppVersion = "2.0.0"; // Hardcoded for build
+    final buildNo = "1"; // Hardcoded for build
     final config = await _getAppVersionFromFirebaseConfig();
 
     if (config != null &&

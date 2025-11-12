@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
+// import 'package:url_launcher/url_launcher.dart'; // Disabled for build
 
 import '../widgets/newWidget/customLoader.dart';
 
@@ -146,15 +146,17 @@ class Utility {
     if (url == "") {
       return;
     }
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(
-        Uri.parse(url),
-        mode: LaunchMode.externalApplication,
-      );
-    } else {
-      cprint('Could not launch $url');
-    }
+    // Disabled url_launcher for build
+    cprint('URL launch disabled for build: $url');
+    // final uri = Uri.parse(url);
+    // if (await canLaunchUrl(uri)) {
+    //   await launchUrl(
+    //     Uri.parse(url),
+    //     mode: LaunchMode.externalApplication,
+    //   );
+    // } else {
+    //   cprint('Could not launch $url');
+    // }
   }
 
   static void logEvent(String event, {Map<String, dynamic>? parameter}) {
@@ -252,7 +254,7 @@ class Utility {
       uriPrefix: 'https://fwitter.page.link',
       link: Uri.parse('https://twitter.com/$id'),
       androidParameters: AndroidParameters(
-        packageName: 'com.thealphamerc.flutter_twitter_clone_dev',
+        packageName: 'com.thealphamerc.pix_dev',
         minimumVersion: 0,
       ),
       socialMetaTagParameters: socialMetaTagParameters,

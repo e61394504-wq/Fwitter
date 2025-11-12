@@ -1,6 +1,6 @@
-import 'package:cached_network_image/cached_network_image.dart';
+// import 'package:cached_network_image/cached_network_image.dart'; // Disabled for build
 import 'package:flutter/material.dart';
-import 'package:flutter_twitter_clone/helper/constant.dart';
+import 'package:pix/helper/constant.dart';
 
 class CacheImage extends StatelessWidget {
   const CacheImage({
@@ -14,23 +14,17 @@ class CacheImage extends StatelessWidget {
   final Widget? errorWidget;
 
   Widget customNetworkImage(String? path, {BoxFit fit = BoxFit.contain}) {
-    return CachedNetworkImage(
+    // Temporarily using Image.network instead of CachedNetworkImage for build
+    return Image.network(
+      path ?? Constants.dummyProfilePic,
       fit: fit,
-      imageUrl: path ?? Constants.dummyProfilePic,
-      imageBuilder: (context, imageProvider) => Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: imageProvider,
-            fit: fit,
-          ),
-        ),
-      ),
-      placeholderFadeInDuration: const Duration(milliseconds: 500),
-      placeholder: (context, url) => Container(
-        color: const Color(0xffeeeeee),
-      ),
-      cacheKey: path,
-      errorWidget: (context, url, error) =>
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          color: const Color(0xffeeeeee),
+        );
+      },
+      errorBuilder: (context, error, stackTrace) =>
           errorWidget ??
           Container(
             color: const Color(0xffeeeeee),

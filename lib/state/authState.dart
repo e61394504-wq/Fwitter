@@ -8,13 +8,13 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_twitter_clone/helper/enum.dart';
-import 'package:flutter_twitter_clone/helper/shared_prefrence_helper.dart';
-import 'package:flutter_twitter_clone/helper/utility.dart';
-import 'package:flutter_twitter_clone/helper/error_handler.dart';
-import 'package:flutter_twitter_clone/config/test_account.dart';
-import 'package:flutter_twitter_clone/model/user.dart';
-import 'package:flutter_twitter_clone/ui/page/common/locator.dart';
+import 'package:pix/helper/enum.dart';
+import 'package:pix/helper/shared_prefrence_helper.dart';
+import 'package:pix/helper/utility.dart';
+import 'package:pix/helper/error_handler.dart';
+import 'package:pix/config/test_account.dart';
+import 'package:pix/model/user.dart';
+import 'package:pix/ui/page/common/locator.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:path/path.dart' as path;
 
@@ -142,7 +142,7 @@ class AuthState extends AppState {
           userName: testData['userName'],
           displayName: testData['displayName'],
           bio: testData['bio'],
-          website: testData['website'],
+          webSite: testData['website'],
           location: testData['location'],
           profilePic: testData['profileImageUrl'],
           bannerImage: testData['bannerImageUrl'],
@@ -160,7 +160,7 @@ class AuthState extends AppState {
         );
       }
       
-      await createUser(userModel, newUser: true);
+      createUser(userModel, newUser: true);
       
       ErrorHandler.showSuccessSnackBar(context, 'تم إنشاء الحساب بنجاح');
       ErrorHandler.logError('User signed up successfully', null, 
@@ -297,35 +297,7 @@ class AuthState extends AppState {
     }
   }
 
-  /// Create new user's profile in db
-  Future<String?> signUp(UserModel userModel,
-      {required BuildContext context, required String password}) async {
-    try {
-      isBusy = true;
-      var result = await _firebaseAuth.createUserWithEmailAndPassword(
-        email: userModel.email!,
-        password: password,
-      );
-      user = result.user;
-      authStatus = AuthStatus.LOGGED_IN;
-      kAnalytics.logSignUp(signUpMethod: 'register');
-      result.user!.updateDisplayName(
-        userModel.displayName,
-      );
-      result.user!.updatePhotoURL(userModel.profilePic);
 
-      _userModel = userModel;
-      _userModel!.key = user!.uid;
-      _userModel!.userId = user!.uid;
-      createUser(_userModel!, newUser: true);
-      return user!.uid;
-    } catch (error) {
-      isBusy = false;
-      cprint(error, errorIn: 'signUp');
-      Utility.customSnackBar(context, error.toString());
-      return null;
-    }
-  }
 
   /// `Create` and `Update` user
   /// IF `newUser` is true new user is created

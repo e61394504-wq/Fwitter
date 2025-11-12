@@ -1,8 +1,8 @@
 // اختبارات تطبيق Pix
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_twitter_clone/helper/validator.dart';
-import 'package:flutter_twitter_clone/helper/error_handler.dart';
+import 'package:pix/helper/validator.dart';
+import 'package:pix/helper/error_handler.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 void main() {

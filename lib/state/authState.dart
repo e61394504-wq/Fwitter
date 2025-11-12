@@ -11,6 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_twitter_clone/helper/enum.dart';
 import 'package:flutter_twitter_clone/helper/shared_prefrence_helper.dart';
 import 'package:flutter_twitter_clone/helper/utility.dart';
+import 'package:flutter_twitter_clone/helper/error_handler.dart';
+import 'package:flutter_twitter_clone/config/test_account.dart';
 import 'package:flutter_twitter_clone/model/user.dart';
 import 'package:flutter_twitter_clone/ui/page/common/locator.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -77,29 +79,153 @@ class AuthState extends AppState {
       {required BuildContext context}) async {
     try {
       isBusy = true;
+      notifyListeners();
+      
       var result = await _firebaseAuth.signInWithEmailAndPassword(
           email: email, password: password);
       user = result.user;
       userId = user!.uid;
+      authStatus = AuthStatus.LOGGED_IN;
+      
+      // تسجيل نشاط تسجيل الدخول
+      ErrorHandler.logError('User signed in successfully', null, 
+        context: 'signIn', 
+        additionalData: {'userId': userId, 'email': email}
+      );
+      
+      notifyListeners();
       return user!.uid;
-    } on FirebaseException catch (error) {
-      if (error.code == 'firebase_auth/user-not-found') {
-        Utility.customSnackBar(context, 'User not found');
-      } else {
-        Utility.customSnackBar(
-          context,
-          error.message ?? 'Something went wrong',
-        );
-      }
-      cprint(error, errorIn: 'signIn');
+    } on FirebaseAuthException catch (error) {
+      final errorMessage = ErrorHandler.getFirebaseAuthErrorMessage(error);
+      ErrorHandler.showErrorSnackBar(context, errorMessage);
+      ErrorHandler.logError(error, StackTrace.current, 
+        context: 'signIn', 
+        additionalData: {'email': email}
+      );
       return null;
     } catch (error) {
-      Utility.customSnackBar(context, error.toString());
-      cprint(error, errorIn: 'signIn');
-
+      final errorMessage = ErrorHandler.getErrorMessage(error);
+      ErrorHandler.showErrorSnackBar(context, errorMessage);
+      ErrorHandler.logError(error, StackTrace.current, 
+        context: 'signIn', 
+        additionalData: {'email': email}
+      );
       return null;
     } finally {
       isBusy = false;
+      notifyListeners();
+    }
+  }
+
+  /// إنشاء حساب جديد بالبريد الإلكتروني وكلمة المرور
+  Future<String?> signUp(String email, String password, String name,
+      {required BuildContext context}) async {
+    try {
+      isBusy = true;
+      notifyListeners();
+      
+      var result = await _firebaseAuth.createUserWithEmailAndPassword(
+          email: email, password: password);
+      user = result.user;
+      userId = user!.uid;
+      authStatus = AuthStatus.LOGGED_IN;
+      
+      // إنشاء ملف المستخدم
+      UserModel userModel;
+      
+      // فحص إذا كان حساب الاختبار
+      if (TestAccount.isTestAccount(email)) {
+        final testData = TestAccount.getTestAccountData();
+        userModel = UserModel(
+          key: userId,
+          email: email,
+          userName: testData['userName'],
+          displayName: testData['displayName'],
+          bio: testData['bio'],
+          website: testData['website'],
+          location: testData['location'],
+          profilePic: testData['profileImageUrl'],
+          bannerImage: testData['bannerImageUrl'],
+          isVerified: testData['isVerified'],
+          createdAt: DateTime.now().toUtc().toString(),
+        );
+      } else {
+        userModel = UserModel(
+          key: userId,
+          email: email,
+          userName: name,
+          displayName: name,
+          createdAt: DateTime.now().toUtc().toString(),
+          isVerified: false,
+        );
+      }
+      
+      await createUser(userModel, newUser: true);
+      
+      ErrorHandler.showSuccessSnackBar(context, 'تم إنشاء الحساب بنجاح');
+      ErrorHandler.logError('User signed up successfully', null, 
+        context: 'signUp', 
+        additionalData: {'userId': userId, 'email': email}
+      );
+      
+      notifyListeners();
+      return user!.uid;
+    } on FirebaseAuthException catch (error) {
+      final errorMessage = ErrorHandler.getFirebaseAuthErrorMessage(error);
+      ErrorHandler.showErrorSnackBar(context, errorMessage);
+      ErrorHandler.logError(error, StackTrace.current, 
+        context: 'signUp', 
+        additionalData: {'email': email}
+      );
+      return null;
+    } catch (error) {
+      final errorMessage = ErrorHandler.getErrorMessage(error);
+      ErrorHandler.showErrorSnackBar(context, errorMessage);
+      ErrorHandler.logError(error, StackTrace.current, 
+        context: 'signUp', 
+        additionalData: {'email': email}
+      );
+      return null;
+    } finally {
+      isBusy = false;
+      notifyListeners();
+    }
+  }
+
+  /// إعادة تعيين كلمة المرور
+  Future<bool> resetPassword(String email, {required BuildContext context}) async {
+    try {
+      isBusy = true;
+      notifyListeners();
+      
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+      
+      ErrorHandler.showSuccessSnackBar(context, 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني');
+      ErrorHandler.logError('Password reset email sent', null, 
+        context: 'resetPassword', 
+        additionalData: {'email': email}
+      );
+      
+      return true;
+    } on FirebaseAuthException catch (error) {
+      final errorMessage = ErrorHandler.getFirebaseAuthErrorMessage(error);
+      ErrorHandler.showErrorSnackBar(context, errorMessage);
+      ErrorHandler.logError(error, StackTrace.current, 
+        context: 'resetPassword', 
+        additionalData: {'email': email}
+      );
+      return false;
+    } catch (error) {
+      final errorMessage = ErrorHandler.getErrorMessage(error);
+      ErrorHandler.showErrorSnackBar(context, errorMessage);
+      ErrorHandler.logError(error, StackTrace.current, 
+        context: 'resetPassword', 
+        additionalData: {'email': email}
+      );
+      return false;
+    } finally {
+      isBusy = false;
+      notifyListeners();
     }
   }
 

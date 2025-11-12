@@ -88,3 +88,69 @@ android/app/.settings/org.eclipse.buildship.core.prefs
 android/app/.settings/org.eclipse.jdt.core.prefs
 android/app/google-services-dev.json
 android/app/google-services-pro.json
+
+# Pix App specific ignores
+# Firebase config files (sensitive)
+**/firebase_options.dart
+**/google-services.json
+**/GoogleService-Info.plist
+
+# API Keys and secrets
+**/lib/config/api_keys.dart
+**/lib/config/secrets.dart
+**/.env
+**/.env.local
+**/.env.production
+
+# Build outputs
+**/build/
+**/dist/
+**/release/
+
+# Logs and debugging
+**/logs/
+**/*.log
+**/debug.log
+**/error.log
+
+# Cache and temporary files
+**/cache/
+**/tmp/
+**/.tmp/
+**/temp/
+
+# IDE specific
+**/.vscode/settings.json
+**/.vscode/launch.json
+**/android/.idea/
+**/ios/.idea/
+
+# Testing
+**/coverage/
+**/test_coverage/
+**/.nyc_output/
+
+# APK files (comment out if you want to track APKs)
+**/*.apk
+**/*.aab
+**/*.ipa
+
+# Keystore files (NEVER commit these)
+**/*.keystore
+**/*.jks
+**/key.properties
+**/keystore.properties
+
+# Sensitive data
+**/user_data/
+**/private_keys/
+**/certificates/
+
+# OS generated files
+**/Thumbs.db
+**/Desktop.ini
+**/.DS_Store
+**/.DS_Store?
+**/.Spotlight-V100
+**/.Trashes
+**/ehthumbs.db

@@ -1,5 +1,5 @@
-name: flutter_twitter_clone
-description: A new Flutter project.
+name: pix
+description: Pix - A modern social media platform for sharing moments and connecting with people.
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -11,7 +11,7 @@ description: A new Flutter project.
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.7+12
+version: 2.0.0+1
 
 environment:
   sdk: ">=2.12.0 <3.0.0"
@@ -25,6 +25,7 @@ dependencies:
   cupertino_icons: ^1.0.3
   dartz: ^0.10.0
   get_it: ^7.2.0
+  firebase_core: ^2.13.0
 
   freezed_annotation: ^2.0.3
   cached_network_image: ^3.1.0
@@ -50,6 +51,16 @@ dependencies:
   qr_flutter: ^4.1.0
   rxdart: ^0.27.2
   translator: ^0.1.7
+  # تحسينات الأداء والأمان
+  connectivity_plus: ^4.0.1
+  device_info_plus: ^9.0.2
+  local_auth: ^2.1.6
+  crypto: ^3.0.3
+  encrypt: ^5.0.1
+  # تحسينات UI
+  shimmer: ^3.0.0
+  auto_size_text: ^3.0.0
+  lottie: ^2.3.2
   # link_preview_generator: ^1.2.0
 
 dev_dependencies:
@@ -58,6 +69,8 @@ dev_dependencies:
     sdk: flutter
   # freezed: ^0.12.6
   flutter_launcher_icons: ^0.13.1
+  mockito: ^5.4.0
+  build_runner: ^2.4.6
   # build_runner: ^1.10.11
   # json_annotation: ^3.1.1
   # json_serializable: ^3.5.1

@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 import 'package:flutter_twitter_clone/state/searchState.dart';
 import 'package:flutter_twitter_clone/ui/page/common/locator.dart';
 import 'package:flutter_twitter_clone/ui/theme/theme.dart';
+import 'package:flutter_twitter_clone/ui/theme/app_theme.dart';
+import 'firebase_options.dart';
 
 import 'helper/routes.dart';
 import 'state/appState.dart';
@@ -17,7 +19,9 @@ import 'state/notificationState.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   setupDependencies();
   runApp(const MyApp());
 }
@@ -40,12 +44,10 @@ class MyApp extends StatelessWidget {
             create: (_) => SuggestionsState()),
       ],
       child: MaterialApp(
-        title: 'Fwitter',
-        theme: AppTheme.appTheme.copyWith(
-          textTheme: GoogleFonts.mulishTextTheme(
-            Theme.of(context).textTheme,
-          ),
-        ),
+        title: 'Pix',
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.system, // يتبع إعدادات النظام
         debugShowCheckedModeBanner: false,
         routes: Routes.route(),
         onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
